@@ -1,0 +1,294 @@
+:root {
+    /* Color Palette - Earthy Pixel Tones */
+    --bg-color: #F5F1E8;
+    /* Light Sand/Beige */
+    --bg-panel: #E6DCC3;
+    /* Darker Beige for panels */
+
+    --text-primary: #3E2723;
+    /* Dark Coffee */
+    --text-secondary: #5D4037;
+    /* Medium Brown */
+
+    --accent-primary: #8D6E63;
+    /* Light Brown */
+    --accent-hover: #A1887F;
+    /* Lighter Brown */
+    --accent-pop: #D7CCC8;
+    /* Highlight */
+
+    --border-dark: #3E2723;
+    /* Dark Border */
+    --border-light: #8D6E63;
+    /* Lighter Border for depth */
+
+    --shadow-color: rgba(62, 39, 35, 0.3);
+
+    /* Typography */
+    --font-heading: 'Press Start 2P', cursive;
+    --font-body: 'VT323', monospace;
+
+    --spacing-unit: 4px;
+    --container-width: 960px;
+}
+
+[data-theme="dark"] {
+    --bg-color: #2D241F;
+    --bg-panel: #3E322B;
+    --text-primary: #E6DCC3;
+    --text-secondary: #D7CCC8;
+    --accent-primary: #A1887F;
+    --accent-hover: #8D6E63;
+    --accent-pop: #5D4037;
+    --border-dark: #1A120F;
+    --border-light: #5D4037;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Global Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    /* Increased for VT323 readability */
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+    overflow-x: hidden;
+    cursor: default;
+    /* Start with default, custom cursor optional */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-primary);
+    border: 2px solid var(--bg-color);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    margin-bottom: 2rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    border-bottom: 4px solid var(--accent-primary);
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    position: relative;
+}
+
+/* Layout */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* --- Pixel Art System --- */
+
+/* 1. Borders & Panels */
+.pixel-border {
+    border: 4px solid var(--border-dark);
+    box-shadow: 4px 4px 0px 0px var(--shadow-color);
+    background: var(--bg-panel);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* 2. Buttons */
+.pixel-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    color: var(--bg-color);
+    background-color: var(--text-primary);
+    border: 4px solid var(--border-light);
+    box-shadow: 4px 4px 0px 0px var(--border-dark);
+    margin: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.1s;
+    user-select: none;
+}
+
+.pixel-btn:hover,
+.pixel-btn:focus {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px var(--border-dark);
+    background-color: var(--accent-hover);
+}
+
+.pixel-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px var(--border-dark);
+}
+
+/* 3. Inputs */
+.pixel-input {
+    width: 100%;
+    padding: 12px;
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    border: 4px solid var(--border-dark);
+    background: var(--bg-color);
+    color: var(--text-primary);
+    box-shadow: inset 4px 4px 0px 0px rgba(0, 0, 0, 0.05);
+    outline: none;
+    margin-bottom: 1rem;
+}
+
+.pixel-input:focus {
+    border-color: var(--accent-primary);
+}
+
+/* 4. Grid System */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+.project-card {
+    /* extends pixel-border */
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.project-thumbnail {
+    width: 100%;
+    height: 160px;
+    background-color: var(--accent-pop);
+    border-bottom: 4px solid var(--border-dark);
+    object-fit: cover;
+    image-rendering: pixelated;
+    /* Essential for pixel art feel */
+}
+
+.project-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+/* 5. Navigation */
+nav a {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    padding: 5px 10px;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: var(--text-primary);
+    color: var(--bg-color);
+    box-shadow: 4px 4px 0px 0px var(--accent-primary);
+}
+
+/* 6. Animations */
+@keyframes coin-float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.animate-float {
+    animation: coin-float 3s ease-in-out infinite;
+}
+
+/* Utility */
+.text-center {
+    text-align: center;
+}
+
+.mb-2 {
+    margin-bottom: 1rem;
+}
+
+.mt-2 {
+    margin-top: 1rem;
+}
+
+.flex-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Tag */
+.pixel-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--accent-pop);
+    border: 2px solid var(--border-dark);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: bold;
+}
+
+/* Admin Specific */
+.admin-panel {
+    max-width: 500px;
+    margin: 4rem auto;
+}
+
+/* Page Transitions */
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+}
+
+.fade-in {
+    opacity: 1;
+    transition: opacity 0.3s ease-in;
+}
+
+#main-content {
+    transition: opacity 0.2s;
+    opacity: 1;
+}

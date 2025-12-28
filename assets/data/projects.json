@@ -1,0 +1,27 @@
+[
+  {
+    "id": "neural-network-visualizer",
+    "title": "Neural Net Viz",
+    "shortDescription": "Interactive 3D visualization of neural networks.",
+    "fullDescription": "A real-time, in-browser visualization tool for educational purposes, allowing users to watch activation functions in 3D space.",
+    "tags": ["Python", "Three.js", "TensorFlow"],
+    "thumbnail": "assets/images/placeholder_nn.png",
+    "images": [],
+    "links": {
+      "github": "https://github.com/hamzahassan/nn-viz",
+      "demo": "https://nn-viz.demo"
+    }
+  },
+  {
+    "id": "retro-ai-chatbot",
+    "title": "Retro AI Bot",
+    "shortDescription": "A chatbot with a 90s terminal aesthetic.",
+    "fullDescription": "An LLM-powered chatbot wrapper that mimics the style of old DOS terminals. Features typing sounds and CRT effects.",
+    "tags": ["OpenAI API", "Vanilla JS", "CSS"],
+    "thumbnail": "assets/images/placeholder_bot.png",
+    "images": [],
+    "links": {
+      "github": "https://github.com/hamzahassan/retro-bot"
+    }
+  }
+]
